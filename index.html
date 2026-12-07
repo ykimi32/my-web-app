@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>家族の資産・相続シミュレーション</title>
+  <style>
+    :root {
+      font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+      color: #17233b;
+      background: #f5f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #17233b;
+      --muted: #64728a;
+      --line: #e3e9f2;
+      --blue: #315ee8;
+      --blue-pale: #eef3ff;
+      --teal: #0c8b79;
+      --shadow: 0 12px 32px rgb(34 55 95 / 7%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 90% 0%, rgb(222 233 255 / 70%), transparent 32rem),
+        #f5f7fb;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 38px 0 56px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 36px);
+      letter-spacing: -.04em;
+      line-height: 1.25;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .privacy-badge {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border: 1px solid #dce5f6;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 75%);
+      color: #405274;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(290px, .82fr) minmax(0, 1.6fr);
+      align-items: start;
+      gap: 20px;
+    }
+
+    .panel, .card, .table-panel {
+      border: 1px solid rgb(222 229 240 / 90%);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .input-panel {
+      position: sticky;
+      top: 16px;
+      padding: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -.02em;
+    }
+
+    .section-lead {
+      margin: 5px 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .assumptions {
+      display: grid;
+      gap: 13px;
+      padding-bottom: 19px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #465570;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 42px;
+      padding: 0 48px 0 12px;
+      border: 1px solid #d9e1ed;
+      border-radius: 9px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    .input-wrap input:focus {
+      border-color: #7d9af3;
+      box-shadow: 0 0 0 3px rgb(49 94 232 / 12%);
+    }
+
+    .unit {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      color: #8490a3;
+      font-size: 11px;
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+
+    .yield-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1px;
+      color: #586780;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .yield-toggle input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--blue);
+    }
+
+    .person-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 19px 0 12px;
+    }
+
+    .person-heading h3 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .sample-tag {
+      color: #8995a8;
+      font-size: 10px;
+    }
+
+    .person-card {
+      margin-top: 10px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcfe;
+    }
+
+    .person-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 11px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .person-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot, #315ee8);
+    }
+
+    .person-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .person-fields .field-label { font-size: 10px; }
+    .person-fields .input-wrap input { height: 38px; padding-left: 9px; font-size: 12px; }
+
+    .yield-field[hidden] { display: none; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .button {
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #dce3ee;
+      border-radius: 9px;
+      background: #fff;
+      color: #35435c;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .15s, transform .15s;
+    }
+
+    .button:hover { background: #f4f7fc; }
+    .button:active { transform: translateY(1px); }
+    .button.primary {
+      grid-column: 1 / -1;
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+    }
+
+    .button.primary:hover { background: #244ed0; }
+    .file-input { display: none; }
+
+    .error-message {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border: 1px solid #f1c7c7;
+      border-radius: 9px;
+      background: #fff5f5;
+      color: #9c2929;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .error-message:empty { display: none; }
+
+    .results { min-width: 0; }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 2px 2px 12px;
+    }
+
+    .summary-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card { padding: 17px 18px; }
+
+    .card-label {
+      margin: 0 0 9px;
+      color: #63718a;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card-value {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .card-value small {
+      margin-left: 3px;
+      color: #77849a;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .card-note {
+      margin: 8px 0 0;
+      color: #8691a3;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .tax-section { margin-top: 21px; }
+    .tax-section h2, .table-title h2 { font-size: 16px; }
+
+    .tax-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 11px;
+    }
+
+    .tax-card { padding: 14px 15px; }
+    .tax-card.total { border-color: #cdd9ff; background: var(--blue-pale); }
+    .tax-card .card-label { margin-bottom: 6px; }
+    .tax-card .card-value { font-size: 19px; }
+    .tax-card.total .card-value { color: #244ed0; }
+
+    .tax-method {
+      margin: 10px 2px 0;
+      color: #77849a;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .tax-breakdown {
+      margin-top: 12px;
+      padding: 16px;
+    }
+
+    .tax-breakdown h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+    }
+
+    .tax-explanation {
+      margin: 0 0 12px;
+      color: #64728a;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .tax-breakdown table { min-width: 800px; }
+    .tax-breakdown th, .tax-breakdown td { padding: 9px 10px; }
+    .tax-breakdown td:first-child, .tax-breakdown th:first-child { text-align: left; }
+
+    .tax-totals {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tax-total-line {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f6f8fc;
+      color: #61708a;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .tax-total-line strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink);
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-table {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .rate-table summary {
+      padding: 10px 12px;
+      background: #f8faff;
+      color: #53617a;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rate-table table { min-width: 380px; }
+    .rate-table tr.applied td { background: #eef3ff; color: #244ed0; font-weight: 800; }
+    .rate-table .table-scroll { max-height: 240px; }
+
+    .table-panel {
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .table-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 19px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table-title p {
+      margin: 4px 0 0;
+      color: #7b879a;
+      font-size: 11px;
+    }
+
+    .table-scroll { overflow: auto; max-height: 560px; }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      white-space: nowrap;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #edf0f5;
+      text-align: right;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f8faff;
+      color: #53617a;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    th:first-child, td:first-child { text-align: center; }
+    td { color: #38465e; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr.death-year td { background: #f3f6ff; font-weight: 800; }
+    .name-self { color: #315ee8; }
+    .name-spouse { color: #0c8b79; }
+    .name-child1 { color: #cb7b1c; }
+    .name-child2 { color: #9a5bc7; }
+
+    .disclaimer {
+      margin: 17px 2px 0;
+      color: #7b879a;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: minmax(260px, .85fr) minmax(0, 1.3fr); gap: 14px; }
+      .input-panel { padding: 17px; }
+      .tax-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 28px, 560px); padding-top: 25px; }
+      .hero { display: block; }
+      .privacy-badge { display: inline-block; margin-top: 13px; }
+      .layout { grid-template-columns: 1fr; }
+      .input-panel { position: static; }
+      .tax-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tax-card { padding: 12px 10px; }
+      .tax-card .card-value { font-size: 15px; }
+      .tax-card .card-label { font-size: 10px; }
+      .table-scroll { max-height: 470px; }
+    }
+
+    @media (max-width: 400px) {
+      .summary-grid { gap: 8px; }
+      .card { padding: 14px 12px; }
+      .card-value { font-size: 20px; }
+      .tax-grid { gap: 6px; }
+      .tax-card { padding: 10px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">FAMILY FINANCE PLANNER</p>
+        <h1>家族の資産・相続シミュレーション</h1>
+        <p class="intro">家族4人の積立と運用、退職後の取り崩し、相続税の概算をまとめて試算します。入力したデータはこのブラウザー内だけで処理されます。</p>
+      </div>
+      <div class="privacy-badge">🔒 外部送信なし・ブラウザー内で完結</div>
+    </header>
+
+    <div class="layout">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <h2 id="input-title">シミュレーション条件</h2>
+        <p class="section-lead">金額の単位はすべて「万円」です。青枠の項目を変更すると結果に反映されます。</p>
+
+        <div class="assumptions">
+          <label>
+            <span class="field-label">想定年利回り</span>
+            <span class="input-wrap">
+              <input id="commonYield" type="number" min="-100" max="1000" step="0.1" value="3">
+              <span class="unit">%</span>
+            </span>
+          </label>
+          <label class="yield-toggle">
+            <input id="individualYieldToggle" type="checkbox">
+            人ごとに年利回りを設定する
+          </label>
+          <label>
+            <span class="field-label">自分の死亡予定年齢</span>
+            <span class="input-wrap">
+              <input id="deathAge" type="number" min="0" max="120" step="1" value="85">
+              <span class="unit">歳</span>
+            </span>
+          </label>
+          <label>
+            <span class="field-label">自分の投資信託以外の資産</span>
+            <span class="input-wrap">
+              <input id="otherAssets" type="number" min="0" step="any" value="3000">
+              <span class="unit">万円</span>
+            </span>
+          </label>
+          <label>
+            <span class="field-label">65歳以降の年間取り崩し額（自分）</span>
+            <span class="input-wrap">
+              <input id="annualWithdrawal" type="number" min="0" step="any" value="400">
+              <span class="unit">万円/年</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="person-heading">
+          <h3>家族それぞれの条件</h3>
+          <span class="sample-tag">年齢・残高は入力例</span>
+        </div>
+        <div id="people"></div>
+
+        <div class="actions">
+          <button class="button primary" id="recalculate" type="button">この条件で再計算</button>
+          <button class="button" id="saveJson" type="button">入力をJSON保存</button>
+          <label class="button" for="loadJson" style="display:grid;place-items:center">JSONを読み込む</label>
+          <input class="file-input" id="loadJson" type="file" accept=".json,application/json">
+          <button class="button" id="saveCsv" type="button">年次表をCSV保存</button>
+        </div>
+        <p class="error-message" id="errorMessage" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section class="results" aria-label="シミュレーション結果">
+        <div class="summary-head">
+          <h2>死亡予定年齢時点のサマリー</h2>
+          <p id="deathYearLabel">85歳時点</p>
+        </div>
+        <div class="summary-grid">
+          <article class="card">
+            <p class="card-label">自分の総資産額</p>
+            <p class="card-value" id="estateTotal">—<small>万円</small></p>
+            <p class="card-note">自分の投資信託残高 ＋ その他資産</p>
+          </article>
+          <article class="card">
+            <p class="card-label">基礎控除後の課税遺産総額</p>
+            <p class="card-value" id="taxableEstate">—<small>万円</small></p>
+            <p class="card-note">基礎控除 4,800万円を差し引いた金額</p>
+          </article>
+        </div>
+
+        <section class="tax-section" aria-labelledby="tax-title">
+          <h2 id="tax-title">相続税の概算</h2>
+          <div class="tax-grid">
+            <article class="card tax-card">
+              <p class="card-label">配偶者</p>
+              <p class="card-value" id="spouseTax">—<small>万円</small></p>
+            </article>
+            <article class="card tax-card">
+              <p class="card-label">子1</p>
+              <p class="card-value" id="child1Tax">—<small>万円</small></p>
+            </article>
+            <article class="card tax-card">
+              <p class="card-label">子2</p>
+              <p class="card-value" id="child2Tax">—<small>万円</small></p>
+            </article>
+            <article class="card tax-card total">
+              <p class="card-label">合計納税額</p>
+              <p class="card-value" id="totalTax">—<small>万円</small></p>
+            </article>
+          </div>
+          <p class="tax-method" id="taxMethod">法定相続分で税額を計算し、配偶者の税額軽減を適用しています。</p>
+          <article class="card tax-breakdown" aria-labelledby="breakdown-title">
+            <h3 id="breakdown-title">相続税の計算内訳・適用税率</h3>
+            <p class="tax-explanation" id="taxExplanation"></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">法定相続人</th>
+                    <th scope="col">法定取得金額</th>
+                    <th scope="col">適用税率・速算控除</th>
+                    <th scope="col">取得分税額<br>（総額計算用）</th>
+                    <th scope="col">総額の按分額</th>
+                    <th scope="col">最終納税額</th>
+                  </tr>
+                </thead>
+                <tbody id="taxBreakdownRows"></tbody>
+              </table>
+            </div>
+            <div class="tax-totals">
+              <div class="tax-total-line">相続税の総額（配偶者軽減前）<strong id="grossTax">—万円</strong></div>
+              <div class="tax-total-line">配偶者の税額軽減額<strong id="spouseRelief">—万円</strong></div>
+            </div>
+            <details class="rate-table">
+              <summary>相続税の速算表を表示（法定取得金額別）</summary>
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th scope="col">法定取得金額</th><th scope="col">税率</th><th scope="col">速算控除額</th></tr></thead>
+                  <tbody id="taxRateRows"></tbody>
+                </table>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section class="table-panel" aria-labelledby="table-title">
+          <div class="table-title">
+            <div>
+              <h2 id="table-title">年次資産推移</h2>
+              <p>積立・運用・取り崩し後の各年齢時点の残高（万円）</p>
+            </div>
+            <span class="sample-tag" id="yearCount"></span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">経過年数</th>
+                  <th scope="col">自分<br>年齢</th>
+                  <th scope="col" class="name-self">自分<br>投信</th>
+                  <th scope="col">配偶者<br>年齢</th>
+                  <th scope="col" class="name-spouse">配偶者<br>投信</th>
+                  <th scope="col">子1<br>年齢</th>
+                  <th scope="col" class="name-child1">子1<br>投信</th>
+                  <th scope="col">子2<br>年齢</th>
+                  <th scope="col" class="name-child2">子2<br>投信</th>
+                  <th scope="col">その他<br>資産</th>
+                  <th scope="col">世帯合計<br>資産</th>
+                </tr>
+              </thead>
+              <tbody id="yearRows"></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="disclaimer" id="disclaimer">この結果は入力条件に基づく概算です。年利回りは一定、年間積立は年初、運用益は年1回、65歳到達年から入力した年額を取り崩す前提です。相続税は基礎控除・法定相続分・速算表・配偶者の税額軽減を使った簡易計算で、実際の税額や分割方法、各種特例等を反映したものではありません。税務判断は税理士等の専門家にご相談ください。</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const personDefinitions = [
+      { key: "self", name: "自分", color: "#315ee8", age: 40, balance: 1000, monthly: 10, endAge: 65 },
+      { key: "spouse", name: "配偶者", color: "#0c8b79", age: 38, balance: 1000, monthly: 8, endAge: 65 },
+      { key: "child1", name: "子1", color: "#cb7b1c", age: 10, balance: 100, monthly: 2, endAge: 22 },
+      { key: "child2", name: "子2", color: "#9a5bc7", age: 7, balance: 100, monthly: 2, endAge: 22 }
+    ];
+    const taxBrackets = [
+      { limit: 1000, rate: 0.10, deduction: 0 },
+      { limit: 3000, rate: 0.15, deduction: 50 },
+      { limit: 5000, rate: 0.20, deduction: 200 },
+      { limit: 10000, rate: 0.30, deduction: 700 },
+      { limit: 20000, rate: 0.40, deduction: 1700 },
+      { limit: 30000, rate: 0.45, deduction: 2700 },
+      { limit: 60000, rate: 0.50, deduction: 4200 },
+      { limit: Infinity, rate: 0.55, deduction: 7200 }
+    ];
+    const input = (id) => document.getElementById(id);
+    const peopleContainer = input("people");
+    const errorMessage = input("errorMessage");
+    let latestResult = null;
+
+    function createPersonInputs() {
+      peopleContainer.innerHTML = personDefinitions.map((person) => `
+        <section class="person-card" style="--dot:${person.color}" aria-label="${person.name}の入力">
+          <div class="person-title"><span class="person-dot"></span>${person.name}</div>
+          <div class="person-fields">
+            <label>
+              <span class="field-label">現在の年齢</span>
+              <span class="input-wrap"><input data-person="${person.key}" data-field="age" type="number" min="0" max="120" step="1" value="${person.age}" aria-label="${person.name}の現在の年齢"><span class="unit">歳</span></span>
+            </label>
+            <label>
+              <span class="field-label">投信残高</span>
+              <span class="input-wrap"><input data-person="${person.key}" data-field="balance" type="number" min="0" step="any" value="${person.balance}" aria-label="${person.name}の投資信託残高"><span class="unit">万円</span></span>
+            </label>
+            <label>
+              <span class="field-label">毎月の積立額</span>
+              <span class="input-wrap"><input data-person="${person.key}" data-field="monthly" type="number" min="0" step="any" value="${person.monthly}" aria-label="${person.name}の毎月の積立額"><span class="unit">万円</span></span>
+            </label>
+            <label>
+              <span class="field-label">積立終了年齢</span>
+              <span class="input-wrap"><input data-person="${person.key}" data-field="endAge" type="number" min="0" max="120" step="1" value="${person.endAge}" aria-label="${person.name}の積立終了年齢"><span class="unit">歳</span></span>
+            </label>
+            <label class="yield-field" data-yield-for="${person.key}" hidden>
+              <span class="field-label">個別の年利回り</span>
+              <span class="input-wrap"><input data-person="${person.key}" data-field="yield" type="number" min="-100" max="1000" step="0.1" value="3" aria-label="${person.name}の年利回り"><span class="unit">%</span></span>
+            </label>
+          </div>
+        </section>`).join("");
+    }
+
+    function readForm() {
+      const readNumber = (element, label, min, max, integer) => {
+        const value = Number(element.value);
+        if (element.value.trim() === "" || !Number.isFinite(value)) {
+          throw new Error(`${label}を数値で入力してください。`);
+        }
+        if (value < min || (max !== null && value > max) || (integer && !Number.isInteger(value))) {
+          const range = max === null ? `${min}以上` : `${min}〜${max}`;
+          throw new Error(`${label}は${range}${integer ? "の整数" : ""}で入力してください。`);
+        }
+        return value;
+      };
+
+      const individualYields = input("individualYieldToggle").checked;
+      const commonYield = readNumber(input("commonYield"), "想定年利回り", -100, 1000, false);
+      const deathAge = readNumber(input("deathAge"), "自分の死亡予定年齢", 0, 120, true);
+      const otherAssets = readNumber(input("otherAssets"), "その他資産", 0, null, false);
+      const annualWithdrawal = readNumber(input("annualWithdrawal"), "年間取り崩し額", 0, null, false);
+      const people = personDefinitions.map((definition) => {
+        const get = (field) => document.querySelector(`[data-person="${definition.key}"][data-field="${field}"]`);
+        const age = readNumber(get("age"), `${definition.name}の現在の年齢`, 0, 120, true);
+        const endAge = readNumber(get("endAge"), `${definition.name}の積立終了年齢`, 0, 120, true);
+        const balance = readNumber(get("balance"), `${definition.name}の投信残高`, 0, null, false);
+        const monthly = readNumber(get("monthly"), `${definition.name}の毎月の積立額`, 0, null, false);
+        const yieldRate = individualYields
+          ? readNumber(get("yield"), `${definition.name}の年利回り`, -100, 1000, false)
+          : commonYield;
+        return { key: definition.key, name: definition.name, age, endAge, balance, monthly, yield: yieldRate };
+      });
+
+      if (deathAge < people[0].age) {
+        throw new Error("自分の死亡予定年齢は、現在の年齢以上にしてください。");
+      }
+
+      return { commonYield, individualYields, deathAge, otherAssets, annualWithdrawal, people };
+    }
+
+    function cleanNumber(value) {
+      if (!Number.isFinite(value)) throw new Error("計算結果が範囲を超えました。利回りや資産額を見直してください。");
+      return Math.abs(value) < 1e-9 ? 0 : value;
+    }
+
+    function calculateTax(taxableEstate) {
+      const taxOn = (amount) => {
+        const bracket = taxBrackets.find((item) => amount <= item.limit);
+        return {
+          amount,
+          bracket,
+          tax: Math.max(0, amount * bracket.rate - bracket.deduction)
+        };
+      };
+      const shares = {
+        spouse: taxOn(taxableEstate / 2),
+        child1: taxOn(taxableEstate / 4),
+        child2: taxOn(taxableEstate / 4)
+      };
+      const grossTotal = shares.spouse.tax + shares.child1.tax + shares.child2.tax;
+      const allocation = {
+        spouse: grossTotal / 2,
+        child1: grossTotal / 4,
+        child2: grossTotal / 4
+      };
+      return {
+        spouse: 0,
+        child1: allocation.child1,
+        child2: allocation.child2,
+        total: allocation.child1 + allocation.child2,
+        shares,
+        grossTotal,
+        allocation,
+        spouseRelief: allocation.spouse
+      };
+    }
+
+    function simulate(settings) {
+      const [self, spouse, child1, child2] = settings.people;
+      const rows = [{
+        elapsed: 0,
+        ages: settings.people.map((person) => person.age),
+        balances: settings.people.map((person) => person.balance),
+        otherAssets: settings.otherAssets
+      }];
+      let balances = settings.people.map((person) => person.balance);
+      let otherAssets = settings.otherAssets;
+      const years = settings.deathAge - self.age;
+
+      for (let elapsed = 1; elapsed <= years; elapsed += 1) {
+        const ages = settings.people.map((person) => person.age + elapsed);
+        settings.people.forEach((person, index) => {
+          if (person.age + elapsed - 1 < person.endAge) {
+            balances[index] += person.monthly * 12;
+          }
+          balances[index] = cleanNumber(balances[index] * (1 + person.yield / 100));
+        });
+
+        if (ages[0] >= 65) {
+          const livingCost = settings.annualWithdrawal;
+          const fromInvestment = Math.min(balances[0], livingCost);
+          balances[0] = cleanNumber(balances[0] - fromInvestment);
+          otherAssets = cleanNumber(Math.max(0, otherAssets - (livingCost - fromInvestment)));
+        }
+
+        rows.push({
+          elapsed,
+          ages,
+          balances: balances.slice(),
+          otherAssets
+        });
+      }
+
+      const finalRow = rows[rows.length - 1];
+      const estate = cleanNumber(finalRow.balances[0] + finalRow.otherAssets);
+      const taxableEstate = Math.max(0, estate - 4800);
+      return {
+        rows,
+        finalRow,
+        estate,
+        taxableEstate,
+        taxes: calculateTax(taxableEstate)
+      };
+    }
+
+    function formatAmount(value) {
+      const rounded = Math.round((value + Number.EPSILON) * 10) / 10;
+      return new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 1 }).format(rounded);
+    }
+
+    function render(result, settings) {
+      input("deathYearLabel").textContent = `${settings.deathAge}歳時点`;
+      input("estateTotal").innerHTML = `${formatAmount(result.estate)}<small>万円</small>`;
+      input("taxableEstate").innerHTML = `${formatAmount(result.taxableEstate)}<small>万円</small>`;
+      input("spouseTax").innerHTML = `${formatAmount(result.taxes.spouse)}<small>万円</small>`;
+      input("child1Tax").innerHTML = `${formatAmount(result.taxes.child1)}<small>万円</small>`;
+      input("child2Tax").innerHTML = `${formatAmount(result.taxes.child2)}<small>万円</small>`;
+      input("totalTax").innerHTML = `${formatAmount(result.taxes.total)}<small>万円</small>`;
+      input("taxMethod").textContent = result.taxableEstate === 0
+        ? "課税遺産総額が基礎控除以下のため、相続税の総額・各人の納税額は0円です。"
+        : "法定相続分ごとに速算表を適用した税額を合算後、法定相続分で各人に按分。配偶者の税額軽減を適用しています。";
+      const shareRows = [
+        { key: "spouse", label: "配偶者（1/2）" },
+        { key: "child1", label: "子1（1/4）" },
+        { key: "child2", label: "子2（1/4）" }
+      ];
+      input("taxExplanation").textContent =
+        `課税遺産総額 = ${formatAmount(result.estate)}万円 − 基礎控除4,800万円 = ${formatAmount(result.taxableEstate)}万円。` +
+        `「取得分税額」は法定取得金額ごとに「取得金額 × 税率 − 速算控除額」（0円未満は0円）で計算し、相続税総額${formatAmount(result.taxes.grossTotal)}万円に合算するための金額です。` +
+        `その総額を法定相続分で各人に按分し、配偶者分${formatAmount(result.taxes.spouseRelief)}万円に税額軽減（1億6,000万円または法定相続分まで非課税）を適用した額が「最終納税額」です。`;
+      input("taxBreakdownRows").innerHTML = shareRows.map(({ key, label }) => {
+        const share = result.taxes.shares[key];
+        return `<tr><td>${label}</td><td>${formatAmount(share.amount)}万円</td><td>${formatAmount(share.bracket.rate * 100)}%・控除${formatAmount(share.bracket.deduction)}万円</td><td>${formatAmount(share.tax)}万円</td><td>${formatAmount(result.taxes.allocation[key])}万円</td><td>${formatAmount(result.taxes[key])}万円</td></tr>`;
+      }).join("");
+      const usedBrackets = new Set(shareRows.map(({ key }) => result.taxes.shares[key].bracket.limit));
+      input("taxRateRows").innerHTML = taxBrackets.map((bracket) => {
+        const limitLabel = bracket.limit === Infinity ? "6億円超" : `${formatAmount(bracket.limit)}万円以下`;
+        return `<tr${usedBrackets.has(bracket.limit) ? ' class="applied"' : ""}><td>${limitLabel}</td><td>${formatAmount(bracket.rate * 100)}%</td><td>${formatAmount(bracket.deduction)}万円</td></tr>`;
+      }).join("");
+      input("grossTax").textContent = `${formatAmount(result.taxes.grossTotal)}万円`;
+      input("spouseRelief").textContent = `${formatAmount(result.taxes.spouseRelief)}万円`;
+      input("disclaimer").textContent =
+        `この結果は入力条件に基づく概算です。年利回りは一定、年間積立は年初、運用益は年1回、65歳到達年から年間${formatAmount(settings.annualWithdrawal)}万円を取り崩す前提です。` +
+        "相続税は基礎控除・法定相続分・速算表・配偶者の税額軽減を使った簡易計算で、実際の税額や分割方法、各種特例等を反映したものではありません。税務判断は税理士等の専門家にご相談ください。";
+      input("yearCount").textContent = `${result.rows.length}年分`;
+
+      const rowMarkup = result.rows.map((row, index) => {
+        const householdTotal = row.balances.reduce((sum, balance) => sum + balance, 0) + row.otherAssets;
+        const cells = [
+          index === result.rows.length - 1 ? `${row.elapsed}年（死亡時）` : `${row.elapsed}年`,
+          `${row.ages[0]}歳`,
+          formatAmount(row.balances[0]),
+          `${row.ages[1]}歳`,
+          formatAmount(row.balances[1]),
+          `${row.ages[2]}歳`,
+          formatAmount(row.balances[2]),
+          `${row.ages[3]}歳`,
+          formatAmount(row.balances[3]),
+          formatAmount(row.otherAssets),
+          formatAmount(householdTotal)
+        ];
+        return `<tr${index === result.rows.length - 1 ? ' class="death-year"' : ""}>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`;
+      }).join("");
+      input("yearRows").innerHTML = rowMarkup;
+    }
+
+    function recalculate() {
+      try {
+        const settings = readForm();
+        const result = simulate(settings);
+        render(result, settings);
+        latestResult = { settings, result };
+        errorMessage.textContent = "";
+      } catch (error) {
+        latestResult = null;
+        ["estateTotal", "taxableEstate", "spouseTax", "child1Tax", "child2Tax", "totalTax"].forEach((id) => {
+          input(id).innerHTML = `—<small>万円</small>`;
+        });
+        input("taxBreakdownRows").innerHTML = "";
+        input("taxRateRows").innerHTML = "";
+        input("taxExplanation").textContent = "";
+        input("grossTax").textContent = "—万円";
+        input("spouseRelief").textContent = "—万円";
+        input("yearRows").innerHTML = "";
+        input("yearCount").textContent = "";
+        errorMessage.textContent = error.message || "計算に失敗しました。入力内容を確認してください。";
+      }
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function saveJson() {
+      try {
+        const settings = readForm();
+        const data = {
+          format: "family-asset-inheritance-simulator",
+          version: 2,
+          savedAt: new Date().toISOString(),
+          assumptions: {
+            commonYield: settings.commonYield,
+            individualYields: settings.individualYields,
+            deathAge: settings.deathAge,
+            otherAssets: settings.otherAssets,
+            annualWithdrawal: settings.annualWithdrawal
+          },
+          people: settings.people.map(({ key, age, balance, monthly, endAge, yield: yieldRate }) => ({
+            key, age, balance, monthly, endAge, yield: yieldRate
+          }))
+        };
+        downloadFile("家族資産シミュレーション.json", JSON.stringify(data, null, 2), "application/json;charset=utf-8");
+        errorMessage.textContent = "";
+      } catch (error) {
+        errorMessage.textContent = error.message || "JSONを保存できませんでした。";
+      }
+    }
+
+    function csvCell(value) {
+      return `"${String(value).replace(/"/g, '""')}"`;
+    }
+
+    function saveCsv() {
+      if (!latestResult) {
+        errorMessage.textContent = "入力内容を確認してからCSVを保存してください。";
+        return;
+      }
+      const headers = [
+        "経過年数", "自分年齢", "自分投資信託残高(万円)", "配偶者年齢", "配偶者投資信託残高(万円)",
+        "子1年齢", "子1投資信託残高(万円)", "子2年齢", "子2投資信託残高(万円)",
+        "その他資産残高(万円)", "世帯合計資産(万円)"
+      ];
+      const lines = [headers, ...latestResult.result.rows.map((row, index, rows) => [
+        index === rows.length - 1 ? `${row.elapsed}年（死亡時）` : `${row.elapsed}年`,
+        `${row.ages[0]}歳`, formatAmount(row.balances[0]),
+        `${row.ages[1]}歳`, formatAmount(row.balances[1]),
+        `${row.ages[2]}歳`, formatAmount(row.balances[2]),
+        `${row.ages[3]}歳`, formatAmount(row.balances[3]),
+        formatAmount(row.otherAssets),
+        formatAmount(row.balances.reduce((sum, balance) => sum + balance, 0) + row.otherAssets)
+      ])].map((row) => row.map(csvCell).join(",")).join("\r\n");
+      downloadFile("家族資産推移.csv", `\uFEFF${lines}`, "text/csv;charset=utf-8");
+      errorMessage.textContent = "";
+    }
+
+    function validateImportedData(data) {
+      const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
+      const inRange = (value, min, max) => isNumber(value) && value >= min && value <= max;
+      const isAge = (value) => inRange(value, 0, 120) && Number.isInteger(value);
+      if (!data || data.format !== "family-asset-inheritance-simulator" || ![1, 2].includes(data.version)) {
+        throw new Error("このJSONファイルは未対応の形式です。保存したシミュレーションJSONを選択してください。");
+      }
+      if (!data.assumptions || !Array.isArray(data.people) || data.people.length !== personDefinitions.length) {
+        throw new Error("JSONに必要なシミュレーション項目がありません。");
+      }
+      const { commonYield, individualYields, deathAge, otherAssets } = data.assumptions;
+      const annualWithdrawal = data.assumptions.annualWithdrawal === undefined && data.version === 1
+        ? 400
+        : data.assumptions.annualWithdrawal;
+      if (!inRange(commonYield, -100, 1000) || typeof individualYields !== "boolean" ||
+          !isAge(deathAge) || !isNumber(otherAssets) || otherAssets < 0 ||
+          !isNumber(annualWithdrawal) || annualWithdrawal < 0) {
+        throw new Error("JSONの共通条件が正しくありません。値の範囲を確認してください。");
+      }
+      for (const definition of personDefinitions) {
+        const person = data.people.find((item) => item.key === definition.key);
+        if (!person || !isAge(person.age) || !isAge(person.endAge) ||
+            !isNumber(person.balance) || person.balance < 0 ||
+            !isNumber(person.monthly) || person.monthly < 0 ||
+            !inRange(person.yield, -100, 1000)) {
+          throw new Error(`${definition.name}の入力データが正しくありません。値の範囲を確認してください。`);
+        }
+      }
+      if (deathAge < data.people.find((person) => person.key === "self").age) {
+        throw new Error("自分の死亡予定年齢が現在の年齢より若く設定されています。");
+      }
+      return {
+        ...data,
+        assumptions: { ...data.assumptions, annualWithdrawal }
+      };
+    }
+
+    function loadJson(file) {
+      file.text().then((text) => {
+        const data = validateImportedData(JSON.parse(text));
+        input("commonYield").value = data.assumptions.commonYield;
+        input("individualYieldToggle").checked = data.assumptions.individualYields;
+        input("deathAge").value = data.assumptions.deathAge;
+        input("otherAssets").value = data.assumptions.otherAssets;
+        input("annualWithdrawal").value = data.assumptions.annualWithdrawal;
+        data.people.forEach((person) => {
+          for (const field of ["age", "balance", "monthly", "endAge", "yield"]) {
+            const element = document.querySelector(`[data-person="${person.key}"][data-field="${field}"]`);
+            if (element) element.value = person[field];
+          }
+        });
+        updateYieldFields();
+        recalculate();
+      }).catch((error) => {
+        errorMessage.textContent = error instanceof SyntaxError
+          ? "JSONを読み込めませんでした。ファイルの内容を確認してください。"
+          : (error.message || "JSONを読み込めませんでした。");
+      }).finally(() => {
+        input("loadJson").value = "";
+      });
+    }
+
+    function updateYieldFields() {
+      const showIndividual = input("individualYieldToggle").checked;
+      document.querySelectorAll(".yield-field").forEach((field) => {
+        field.hidden = !showIndividual;
+      });
+    }
+
+    createPersonInputs();
+    input("recalculate").addEventListener("click", recalculate);
+    input("saveJson").addEventListener("click", saveJson);
+    input("saveCsv").addEventListener("click", saveCsv);
+    input("loadJson").addEventListener("change", (event) => {
+      const [file] = event.target.files;
+      if (file) loadJson(file);
+    });
+    input("individualYieldToggle").addEventListener("change", () => {
+      updateYieldFields();
+      recalculate();
+    });
+    document.querySelector(".input-panel").addEventListener("input", (event) => {
+      if (event.target.matches("input") && event.target.id !== "loadJson" && event.target.id !== "individualYieldToggle") {
+        recalculate();
+      }
+    });
+    recalculate();
+  </script>
+</body>
+</html>
