@@ -232,6 +232,44 @@
 
     .yield-field[hidden] { display: none; }
 
+    .tuning-panel {
+      margin-top: 17px;
+      padding: 14px;
+      border: 1px solid #dce5f6;
+      border-radius: 12px;
+      background: #f7f9ff;
+    }
+
+    .tuning-panel h3 {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .tuning-panel > p {
+      margin: 6px 0 12px;
+      color: #64728a;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .tuning-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .tuning-fields .field-label { font-size: 10px; }
+    .tuning-fields .input-wrap input { height: 38px; padding-left: 9px; font-size: 12px; }
+    .tuning-panel .button { width: 100%; margin-top: 10px; }
+
+    .tuning-status {
+      min-height: 1.5em;
+      margin: 9px 0 0;
+      color: #455675;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -294,7 +332,7 @@
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
     }
 
@@ -331,6 +369,54 @@
       color: #8691a3;
       font-size: 10px;
       line-height: 1.55;
+    }
+
+    .gift-scenario {
+      margin-top: 16px;
+      padding: 15px 17px;
+    }
+
+    .gift-scenario h3 {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .gift-scenario-intro {
+      margin: 5px 0 11px;
+      color: #738099;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .gift-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .gift-stat {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: #f6f8fc;
+      color: #697790;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .gift-stat strong {
+      display: block;
+      margin-top: 3px;
+      color: #263650;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gift-stat small {
+      display: block;
+      margin-top: 3px;
+      color: #78859a;
+      font-size: 9px;
+      line-height: 1.5;
     }
 
     .tax-section { margin-top: 21px; }
@@ -379,7 +465,7 @@
 
     .tax-totals {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-top: 12px;
     }
@@ -441,6 +527,95 @@
       font-size: 11px;
     }
 
+    .chart-panel {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chart-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .chart-toolbar p {
+      margin: 0;
+      color: #7b879a;
+      font-size: 10px;
+    }
+
+    .chart-switch {
+      display: inline-flex;
+      flex: 0 0 auto;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid #e3e9f2;
+      border-radius: 9px;
+      background: #f7f9fc;
+    }
+
+    .chart-switch button {
+      padding: 6px 9px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #61708a;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .chart-switch button[aria-pressed="true"] {
+      background: #fff;
+      color: #244ed0;
+      box-shadow: 0 1px 4px rgb(34 55 95 / 12%);
+    }
+
+    .chart-scroll { overflow-x: auto; }
+
+    #assetChart {
+      display: block;
+      width: 100%;
+      min-width: 580px;
+      height: auto;
+      overflow: visible;
+    }
+
+    #assetChart text {
+      fill: #718099;
+      font-family: inherit;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #assetChart .chart-grid { stroke: #e9edf4; stroke-width: 1; }
+    #assetChart .chart-axis { stroke: #ccd5e2; stroke-width: 1; }
+    #assetChart .chart-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    #assetChart .chart-point { stroke: #fff; stroke-width: 1.5; }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 15px;
+      padding: 4px 5px 2px;
+    }
+
+    .chart-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #5e6d85;
+      font-size: 10px;
+    }
+
+    .chart-legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--swatch);
+    }
+
     .table-scroll { overflow: auto; max-height: 560px; }
 
     table {
@@ -500,7 +675,11 @@
       .tax-card { padding: 12px 10px; }
       .tax-card .card-value { font-size: 15px; }
       .tax-card .card-label { font-size: 10px; }
+      .tax-totals { grid-template-columns: 1fr; }
       .table-scroll { max-height: 470px; }
+      .chart-panel { padding: 13px 11px 10px; }
+      .chart-toolbar { align-items: flex-start; flex-direction: column; }
+      .gift-stats { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 400px) {
@@ -563,6 +742,24 @@
           </label>
         </div>
 
+        <section class="tuning-panel" aria-labelledby="gift-tuning-title">
+          <h3 id="gift-tuning-title">子どもへの贈与をチューニング</h3>
+          <p>自分の資産から子1・子2へ同額を毎年年初に贈与するシナリオを試算します。目標は「贈与税額控除後の相続税合計 ÷ 基礎控除後の課税遺産総額 10%未満」です。贈与税を含む総税負担の最小化ではありません。</p>
+          <div class="tuning-fields">
+            <label>
+              <span class="field-label">年間贈与額（子1・子2それぞれ）</span>
+              <span class="input-wrap"><input id="annualGift" type="number" min="0" step="any" value="0"><span class="unit">万円/年</span></span>
+            </label>
+            <label>
+              <span class="field-label">自動探索の上限（1人あたり）</span>
+              <span class="input-wrap"><input id="giftSearchLimit" type="number" min="0" max="10000" step="1" value="3000"><span class="unit">万円/年</span></span>
+            </label>
+          </div>
+          <button class="button primary" id="optimizeGifts" type="button">10%未満になる最小額を探す</button>
+          <p>贈与税は年110万円の基礎控除と子の年齢に応じた暦年課税税率で概算します。自動探索は1万円刻みです。</p>
+          <p class="tuning-status" id="giftOptimizationStatus" role="status" aria-live="polite"></p>
+        </section>
+
         <div class="person-heading">
           <h3>家族それぞれの条件</h3>
           <span class="sample-tag">年齢・残高は入力例</span>
@@ -586,16 +783,32 @@
         </div>
         <div class="summary-grid">
           <article class="card">
-            <p class="card-label">自分の総資産額</p>
+            <p class="card-label">自分の遺産額（贈与加算前）</p>
             <p class="card-value" id="estateTotal">—<small>万円</small></p>
-            <p class="card-note">自分の投資信託残高 ＋ その他資産</p>
+            <p class="card-note">投資信託残高 ＋ その他資産</p>
           </article>
           <article class="card">
             <p class="card-label">基礎控除後の課税遺産総額</p>
             <p class="card-value" id="taxableEstate">—<small>万円</small></p>
-            <p class="card-note">基礎控除 4,800万円を差し引いた金額</p>
+            <p class="card-note">死亡前7年以内の贈与加算後 − 基礎控除4,800万円</p>
+          </article>
+          <article class="card">
+            <p class="card-label">相続税率</p>
+            <p class="card-value" id="effectiveTaxRate">—<small>%</small></p>
+            <p class="card-note">相続税合計 ÷ 課税遺産総額</p>
           </article>
         </div>
+        <article class="card gift-scenario" aria-labelledby="gift-scenario-title">
+          <h3 id="gift-scenario-title">贈与シナリオの結果</h3>
+          <p class="gift-scenario-intro" id="giftScenarioIntro">贈与額を入力すると、子どもの資産増加額と贈与税を比較します。贈与額は子ども1人ごとの年額（贈与税控除前）です。</p>
+          <div class="gift-stats">
+            <div class="gift-stat">死亡前7年以内の贈与加算<strong id="giftAddback">—万円</strong></div>
+            <div class="gift-stat">シミュレーション期間中の贈与総額<strong id="giftTotal">—万円</strong></div>
+            <div class="gift-stat">贈与税累計（シミュレーション期間）<strong id="giftTaxTotal">—万円</strong></div>
+            <div class="gift-stat">子どもの資産増加額（贈与なし比較）<strong id="childrenAssetIncrease">—万円</strong><small id="childrenAssetIncreaseByChild"></small></div>
+            <div class="gift-stat">相続税＋贈与税（概算合計）<strong id="combinedTaxTotal">—万円</strong></div>
+          </div>
+        </article>
 
         <section class="tax-section" aria-labelledby="tax-title">
           <h2 id="tax-title">相続税の概算</h2>
@@ -637,8 +850,9 @@
               </table>
             </div>
             <div class="tax-totals">
-              <div class="tax-total-line">相続税の総額（配偶者軽減前）<strong id="grossTax">—万円</strong></div>
+              <div class="tax-total-line">相続税の総額（贈与税額控除前）<strong id="grossTax">—万円</strong></div>
               <div class="tax-total-line">配偶者の税額軽減額<strong id="spouseRelief">—万円</strong></div>
+              <div class="tax-total-line">子どもへの贈与税額控除<strong id="giftTaxCredit">—万円</strong></div>
             </div>
             <details class="rate-table">
               <summary>相続税の速算表を表示（法定取得金額別）</summary>
@@ -660,6 +874,19 @@
             </div>
             <span class="sample-tag" id="yearCount"></span>
           </div>
+          <div class="chart-panel">
+            <div class="chart-toolbar">
+              <p>資産残高の推移（万円）</p>
+              <div class="chart-switch" role="group" aria-label="グラフの表示方法">
+                <button id="chartHousehold" type="button" aria-pressed="true">世帯合計</button>
+                <button id="chartBreakdown" type="button" aria-pressed="false">家族別内訳</button>
+              </div>
+            </div>
+            <div class="chart-scroll">
+              <svg id="assetChart" viewBox="0 0 900 320" role="img" aria-label="年次資産推移グラフ"></svg>
+            </div>
+            <div class="chart-legend" id="chartLegend" aria-label="グラフの凡例"></div>
+          </div>
           <div class="table-scroll">
             <table>
               <thead>
@@ -674,6 +901,9 @@
                   <th scope="col">子2<br>年齢</th>
                   <th scope="col" class="name-child2">子2<br>投信</th>
                   <th scope="col">その他<br>資産</th>
+                  <th scope="col">子1<br>贈与</th>
+                  <th scope="col">子2<br>贈与</th>
+                  <th scope="col">贈与税<br>合計</th>
                   <th scope="col">世帯合計<br>資産</th>
                 </tr>
               </thead>
@@ -705,10 +935,33 @@
       { limit: 60000, rate: 0.50, deduction: 4200 },
       { limit: Infinity, rate: 0.55, deduction: 7200 }
     ];
+    const giftTaxBrackets = {
+      general: [
+        { limit: 200, rate: 0.10, deduction: 0 },
+        { limit: 300, rate: 0.15, deduction: 10 },
+        { limit: 400, rate: 0.20, deduction: 25 },
+        { limit: 600, rate: 0.30, deduction: 65 },
+        { limit: 1000, rate: 0.40, deduction: 125 },
+        { limit: 1500, rate: 0.45, deduction: 175 },
+        { limit: 3000, rate: 0.50, deduction: 250 },
+        { limit: Infinity, rate: 0.55, deduction: 400 }
+      ],
+      special: [
+        { limit: 200, rate: 0.10, deduction: 0 },
+        { limit: 400, rate: 0.15, deduction: 10 },
+        { limit: 600, rate: 0.20, deduction: 30 },
+        { limit: 1000, rate: 0.30, deduction: 90 },
+        { limit: 1500, rate: 0.40, deduction: 190 },
+        { limit: 3000, rate: 0.45, deduction: 265 },
+        { limit: 4500, rate: 0.50, deduction: 415 },
+        { limit: Infinity, rate: 0.55, deduction: 640 }
+      ]
+    };
     const input = (id) => document.getElementById(id);
     const peopleContainer = input("people");
     const errorMessage = input("errorMessage");
     let latestResult = null;
+    let chartMode = "household";
 
     function createPersonInputs() {
       peopleContainer.innerHTML = personDefinitions.map((person) => `
@@ -757,6 +1010,8 @@
       const deathAge = readNumber(input("deathAge"), "自分の死亡予定年齢", 0, 120, true);
       const otherAssets = readNumber(input("otherAssets"), "その他資産", 0, null, false);
       const annualWithdrawal = readNumber(input("annualWithdrawal"), "年間取り崩し額", 0, null, false);
+      const annualGift = readNumber(input("annualGift"), "年間贈与額", 0, null, false);
+      const giftSearchLimit = readNumber(input("giftSearchLimit"), "贈与額の探索上限", 0, 10000, true);
       const people = personDefinitions.map((definition) => {
         const get = (field) => document.querySelector(`[data-person="${definition.key}"][data-field="${field}"]`);
         const age = readNumber(get("age"), `${definition.name}の現在の年齢`, 0, 120, true);
@@ -773,7 +1028,7 @@
         throw new Error("自分の死亡予定年齢は、現在の年齢以上にしてください。");
       }
 
-      return { commonYield, individualYields, deathAge, otherAssets, annualWithdrawal, people };
+      return { commonYield, individualYields, deathAge, otherAssets, annualWithdrawal, annualGift, giftSearchLimit, people };
     }
 
     function cleanNumber(value) {
@@ -781,7 +1036,15 @@
       return Math.abs(value) < 1e-9 ? 0 : value;
     }
 
-    function calculateTax(taxableEstate) {
+    function calculateGiftTax(gift, recipientAge) {
+      const taxableGift = Math.max(0, gift - 110);
+      if (taxableGift === 0) return 0;
+      const brackets = recipientAge >= 18 ? giftTaxBrackets.special : giftTaxBrackets.general;
+      const bracket = brackets.find((item) => taxableGift <= item.limit);
+      return Math.max(0, taxableGift * bracket.rate - bracket.deduction);
+    }
+
+    function calculateTax(taxableEstate, giftTaxCredits = { child1: 0, child2: 0 }) {
       const taxOn = (amount) => {
         const bracket = taxBrackets.find((item) => amount <= item.limit);
         return {
@@ -801,15 +1064,22 @@
         child1: grossTotal / 4,
         child2: grossTotal / 4
       };
+      const child1 = Math.max(0, allocation.child1 - giftTaxCredits.child1);
+      const child2 = Math.max(0, allocation.child2 - giftTaxCredits.child2);
       return {
         spouse: 0,
-        child1: allocation.child1,
-        child2: allocation.child2,
-        total: allocation.child1 + allocation.child2,
+        child1,
+        child2,
+        total: child1 + child2,
         shares,
         grossTotal,
         allocation,
-        spouseRelief: allocation.spouse
+        spouseRelief: allocation.spouse,
+        giftTaxCredits,
+        giftTaxCreditsUsed: {
+          child1: Math.min(allocation.child1, giftTaxCredits.child1),
+          child2: Math.min(allocation.child2, giftTaxCredits.child2)
+        }
       };
     }
 
@@ -819,10 +1089,13 @@
         elapsed: 0,
         ages: settings.people.map((person) => person.age),
         balances: settings.people.map((person) => person.balance),
-        otherAssets: settings.otherAssets
+        otherAssets: settings.otherAssets,
+        gifts: [0, 0],
+        giftTaxes: [0, 0]
       }];
       let balances = settings.people.map((person) => person.balance);
       let otherAssets = settings.otherAssets;
+      const giftHistory = [];
       const years = settings.deathAge - self.age;
 
       for (let elapsed = 1; elapsed <= years; elapsed += 1) {
@@ -831,6 +1104,26 @@
           if (person.age + elapsed - 1 < person.endAge) {
             balances[index] += person.monthly * 12;
           }
+        });
+
+        const availableForGifts = otherAssets + balances[0];
+        const giftPerChild = Math.min(settings.annualGift, availableForGifts / 2);
+        const gifts = [giftPerChild, giftPerChild];
+        const giftTaxes = [
+          calculateGiftTax(gifts[0], child1.age + elapsed - 1),
+          calculateGiftTax(gifts[1], child2.age + elapsed - 1)
+        ];
+        const totalGift = gifts[0] + gifts[1];
+        const giftFromOtherAssets = Math.min(otherAssets, totalGift);
+        otherAssets = cleanNumber(otherAssets - giftFromOtherAssets);
+        balances[0] = cleanNumber(balances[0] - (totalGift - giftFromOtherAssets));
+        balances[2] += gifts[0] - giftTaxes[0];
+        balances[3] += gifts[1] - giftTaxes[1];
+        if (totalGift > 0) {
+          giftHistory.push({ elapsed, gifts, giftTaxes });
+        }
+
+        settings.people.forEach((person, index) => {
           balances[index] = cleanNumber(balances[index] * (1 + person.yield / 100));
         });
 
@@ -845,19 +1138,48 @@
           elapsed,
           ages,
           balances: balances.slice(),
-          otherAssets
+          otherAssets,
+          gifts,
+          giftTaxes
         });
       }
 
       const finalRow = rows[rows.length - 1];
       const estate = cleanNumber(finalRow.balances[0] + finalRow.otherAssets);
-      const taxableEstate = Math.max(0, estate - 4800);
+      const firstAddedYear = Math.max(1, years - 6);
+      const recentGifts = giftHistory.filter((item) => item.elapsed >= firstAddedYear);
+      const giftAddback = [0, 0];
+      const giftTaxCredits = { child1: 0, child2: 0 };
+      for (let recipient = 0; recipient < 2; recipient += 1) {
+        const earlyGifts = recentGifts.filter((item) => item.elapsed < years - 2);
+        const earlyTotal = earlyGifts.reduce((sum, item) => sum + item.gifts[recipient], 0);
+        const earlyIncludedRatio = earlyTotal > 0 ? Math.max(0, earlyTotal - Math.min(100, earlyTotal)) / earlyTotal : 1;
+        recentGifts.forEach((item) => {
+          const gift = item.gifts[recipient];
+          const isOutsideThreeYears = item.elapsed < years - 2;
+          const included = isOutsideThreeYears ? gift * earlyIncludedRatio : gift;
+          giftAddback[recipient] += included;
+          if (gift > 0) {
+            giftTaxCredits[recipient === 0 ? "child1" : "child2"] +=
+              item.giftTaxes[recipient] * (included / gift);
+          }
+        });
+      }
+      const totalGiftAddback = giftAddback[0] + giftAddback[1];
+      const taxableEstate = Math.max(0, estate + totalGiftAddback - 4800);
+      const giftsTotal = giftHistory.reduce((sum, item) => sum + item.gifts[0] + item.gifts[1], 0);
+      const giftTaxTotal = giftHistory.reduce((sum, item) => sum + item.giftTaxes[0] + item.giftTaxes[1], 0);
+      const taxes = calculateTax(taxableEstate, giftTaxCredits);
       return {
         rows,
         finalRow,
         estate,
+        giftAddback: totalGiftAddback,
+        giftsTotal,
+        giftTaxTotal,
         taxableEstate,
-        taxes: calculateTax(taxableEstate)
+        taxRate: taxableEstate > 0 ? taxes.total / taxableEstate * 100 : 0,
+        taxes
       };
     }
 
@@ -866,14 +1188,108 @@
       return new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 1 }).format(rounded);
     }
 
+    function formatTaxRate(value) {
+      const rounded = Number(value.toFixed(2));
+      if (value < 10 && rounded >= 10) return "<10";
+      return new Intl.NumberFormat("ja-JP", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    function renderChart(result) {
+      const svg = input("assetChart");
+      const legend = input("chartLegend");
+      const rows = result.rows;
+      const series = chartMode === "household"
+        ? [{
+          label: "世帯合計",
+          color: "#315ee8",
+          value: (row) => row.balances.reduce((sum, balance) => sum + balance, 0) + row.otherAssets
+        }]
+        : [
+          { label: "自分", color: "#315ee8", value: (row) => row.balances[0] },
+          { label: "配偶者", color: "#0c8b79", value: (row) => row.balances[1] },
+          { label: "子1", color: "#cb7b1c", value: (row) => row.balances[2] },
+          { label: "子2", color: "#9a5bc7", value: (row) => row.balances[3] },
+          { label: "その他資産", color: "#8793a7", value: (row) => row.otherAssets }
+        ];
+      const width = 900;
+      const height = 320;
+      const margin = { top: 18, right: 24, bottom: 42, left: 86 };
+      const plotWidth = width - margin.left - margin.right;
+      const plotHeight = height - margin.top - margin.bottom;
+      const maxValue = Math.max(0, ...series.flatMap((item) => rows.map(item.value)));
+      const rawStep = maxValue > 0 ? maxValue / 4 : 1;
+      const magnitude = 10 ** Math.floor(Math.log10(rawStep));
+      const normalizedStep = rawStep / magnitude;
+      const stepFactor = normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10;
+      const step = stepFactor * magnitude;
+      const maxAxis = step * Math.max(1, Math.ceil(maxValue / step));
+      const x = (index) => margin.left + (rows.length <= 1 ? 0 : (index / (rows.length - 1)) * plotWidth);
+      const y = (value) => margin.top + plotHeight - (value / maxAxis) * plotHeight;
+      const markup = [];
+
+      for (let tick = 0; tick <= maxAxis; tick += step) {
+        const tickY = y(tick);
+        markup.push(`<line class="chart-grid" x1="${margin.left}" y1="${tickY}" x2="${width - margin.right}" y2="${tickY}"></line>`);
+        markup.push(`<text x="${margin.left - 10}" y="${tickY + 4}" text-anchor="end">${formatAmount(tick)}</text>`);
+      }
+
+      const xTicks = [...new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])];
+      xTicks.forEach((index) => {
+        const tickX = x(index);
+        markup.push(`<line class="chart-grid" x1="${tickX}" y1="${margin.top}" x2="${tickX}" y2="${margin.top + plotHeight}"></line>`);
+        markup.push(`<text x="${tickX}" y="${height - 13}" text-anchor="middle">${rows[index].elapsed}年</text>`);
+      });
+      markup.push(`<line class="chart-axis" x1="${margin.left}" y1="${margin.top + plotHeight}" x2="${width - margin.right}" y2="${margin.top + plotHeight}"></line>`);
+
+      series.forEach((item) => {
+        const points = rows.map((row, index) => ({ x: x(index), y: y(item.value(row)), value: item.value(row), row }));
+        const path = points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x},${point.y}`).join(" ");
+        if (chartMode === "household" && points.length) {
+          const first = points[0];
+          const last = points[points.length - 1];
+          markup.push(`<path d="${path} L${last.x},${margin.top + plotHeight} L${first.x},${margin.top + plotHeight} Z" fill="${item.color}" opacity="0.08"></path>`);
+        }
+        markup.push(`<path class="chart-line" d="${path}" stroke="${item.color}"></path>`);
+        points.forEach((point) => {
+          markup.push(`<circle class="chart-point" cx="${point.x}" cy="${point.y}" r="3.2" fill="${item.color}"><title>${point.row.elapsed}年目・${item.label}: ${formatAmount(point.value)}万円</title></circle>`);
+        });
+      });
+
+      svg.innerHTML = markup.join("");
+      svg.setAttribute("aria-label", chartMode === "household" ? "世帯合計資産の年次推移グラフ（万円）" : "家族別資産の年次推移グラフ（万円）");
+      legend.innerHTML = series.map((item) =>
+        `<span class="chart-legend-item"><span class="chart-legend-swatch" style="--swatch:${item.color}"></span>${item.label}</span>`
+      ).join("");
+    }
+
     function render(result, settings) {
+      const noGiftResult = settings.annualGift > 0
+        ? simulate({ ...settings, annualGift: 0 })
+        : result;
+      const child1Increase = result.finalRow.balances[2] - noGiftResult.finalRow.balances[2];
+      const child2Increase = result.finalRow.balances[3] - noGiftResult.finalRow.balances[3];
       input("deathYearLabel").textContent = `${settings.deathAge}歳時点`;
       input("estateTotal").innerHTML = `${formatAmount(result.estate)}<small>万円</small>`;
       input("taxableEstate").innerHTML = `${formatAmount(result.taxableEstate)}<small>万円</small>`;
+      input("effectiveTaxRate").innerHTML = `${formatTaxRate(result.taxRate)}<small>%</small>`;
       input("spouseTax").innerHTML = `${formatAmount(result.taxes.spouse)}<small>万円</small>`;
       input("child1Tax").innerHTML = `${formatAmount(result.taxes.child1)}<small>万円</small>`;
       input("child2Tax").innerHTML = `${formatAmount(result.taxes.child2)}<small>万円</small>`;
       input("totalTax").innerHTML = `${formatAmount(result.taxes.total)}<small>万円</small>`;
+      input("giftAddback").textContent = `${formatAmount(result.giftAddback)}万円`;
+      input("giftTotal").textContent = `${formatAmount(result.giftsTotal)}万円`;
+      input("giftTaxTotal").textContent = `${formatAmount(result.giftTaxTotal)}万円`;
+      input("combinedTaxTotal").textContent =
+        `${formatAmount(result.giftTaxTotal + result.taxes.total)}万円`;
+      input("childrenAssetIncrease").textContent = `${formatAmount(child1Increase + child2Increase)}万円`;
+      input("childrenAssetIncreaseByChild").textContent =
+        `子1 ${formatAmount(child1Increase)}万円 / 子2 ${formatAmount(child2Increase)}万円`;
+      input("giftScenarioIntro").textContent = settings.annualGift > 0
+        ? `年間${formatAmount(settings.annualGift)}万円ずつを、子1・子2それぞれに贈与（実際の贈与額は自分の資産残高を上限）。`
+        : "年間贈与額は0万円です。入力額を変更するか、自動最適化を実行できます。";
       input("taxMethod").textContent = result.taxableEstate === 0
         ? "課税遺産総額が基礎控除以下のため、相続税の総額・各人の納税額は0円です。"
         : "法定相続分ごとに速算表を適用した税額を合算後、法定相続分で各人に按分。配偶者の税額軽減を適用しています。";
@@ -883,9 +1299,9 @@
         { key: "child2", label: "子2（1/4）" }
       ];
       input("taxExplanation").textContent =
-        `課税遺産総額 = ${formatAmount(result.estate)}万円 − 基礎控除4,800万円 = ${formatAmount(result.taxableEstate)}万円。` +
+        `課税遺産総額 =（死亡時の自分の遺産${formatAmount(result.estate)}万円 ＋ 7年以内の贈与加算${formatAmount(result.giftAddback)}万円）− 基礎控除4,800万円 = ${formatAmount(result.taxableEstate)}万円。` +
         `「取得分税額」は法定取得金額ごとに「取得金額 × 税率 − 速算控除額」（0円未満は0円）で計算し、相続税総額${formatAmount(result.taxes.grossTotal)}万円に合算するための金額です。` +
-        `その総額を法定相続分で各人に按分し、配偶者分${formatAmount(result.taxes.spouseRelief)}万円に税額軽減（1億6,000万円または法定相続分まで非課税）を適用した額が「最終納税額」です。`;
+        `その総額を法定相続分で各人に按分し、配偶者分${formatAmount(result.taxes.spouseRelief)}万円に税額軽減を適用。7年以内の贈与にかかった贈与税額控除${formatAmount(result.taxes.giftTaxCreditsUsed.child1 + result.taxes.giftTaxCreditsUsed.child2)}万円を差し引いた額が「最終納税額」です。`;
       input("taxBreakdownRows").innerHTML = shareRows.map(({ key, label }) => {
         const share = result.taxes.shares[key];
         return `<tr><td>${label}</td><td>${formatAmount(share.amount)}万円</td><td>${formatAmount(share.bracket.rate * 100)}%・控除${formatAmount(share.bracket.deduction)}万円</td><td>${formatAmount(share.tax)}万円</td><td>${formatAmount(result.taxes.allocation[key])}万円</td><td>${formatAmount(result.taxes[key])}万円</td></tr>`;
@@ -897,10 +1313,14 @@
       }).join("");
       input("grossTax").textContent = `${formatAmount(result.taxes.grossTotal)}万円`;
       input("spouseRelief").textContent = `${formatAmount(result.taxes.spouseRelief)}万円`;
+      input("giftTaxCredit").textContent =
+        `${formatAmount(result.taxes.giftTaxCreditsUsed.child1 + result.taxes.giftTaxCreditsUsed.child2)}万円`;
       input("disclaimer").textContent =
         `この結果は入力条件に基づく概算です。年利回りは一定、年間積立は年初、運用益は年1回、65歳到達年から年間${formatAmount(settings.annualWithdrawal)}万円を取り崩す前提です。` +
-        "相続税は基礎控除・法定相続分・速算表・配偶者の税額軽減を使った簡易計算で、実際の税額や分割方法、各種特例等を反映したものではありません。税務判断は税理士等の専門家にご相談ください。";
+        "贈与は毎年年初に自分の資産から行い、贈与税は子どもが受贈額から支払う前提です。贈与税は年110万円の基礎控除と子の年齢に応じた暦年課税速算表を用いた概算です。死亡前7年以内の贈与加算（3年超の期間に対する累計100万円控除を含む）と贈与税額控除を簡易反映します。7年への延長に関する経過措置、贈与の時期・他の贈与者・特例等は反映していません。" +
+        "実際の税額や分割方法、各種特例等を反映したものではありません。税務判断は税理士等の専門家にご相談ください。";
       input("yearCount").textContent = `${result.rows.length}年分`;
+      renderChart(result);
 
       const rowMarkup = result.rows.map((row, index) => {
         const householdTotal = row.balances.reduce((sum, balance) => sum + balance, 0) + row.otherAssets;
@@ -915,6 +1335,9 @@
           `${row.ages[3]}歳`,
           formatAmount(row.balances[3]),
           formatAmount(row.otherAssets),
+          formatAmount(row.gifts[0]),
+          formatAmount(row.gifts[1]),
+          formatAmount(row.giftTaxes[0] + row.giftTaxes[1]),
           formatAmount(householdTotal)
         ];
         return `<tr${index === result.rows.length - 1 ? ' class="death-year"' : ""}>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`;
@@ -931,7 +1354,8 @@
         errorMessage.textContent = "";
       } catch (error) {
         latestResult = null;
-        ["estateTotal", "taxableEstate", "spouseTax", "child1Tax", "child2Tax", "totalTax"].forEach((id) => {
+        input("giftOptimizationStatus").textContent = "";
+        ["estateTotal", "taxableEstate", "effectiveTaxRate", "spouseTax", "child1Tax", "child2Tax", "totalTax"].forEach((id) => {
           input(id).innerHTML = `—<small>万円</small>`;
         });
         input("taxBreakdownRows").innerHTML = "";
@@ -939,9 +1363,52 @@
         input("taxExplanation").textContent = "";
         input("grossTax").textContent = "—万円";
         input("spouseRelief").textContent = "—万円";
+        input("giftTaxCredit").textContent = "—万円";
+        input("giftAddback").textContent = "—万円";
+        input("giftTotal").textContent = "—万円";
+        input("giftTaxTotal").textContent = "—万円";
+        input("combinedTaxTotal").textContent = "—万円";
+        input("childrenAssetIncrease").textContent = "—万円";
+        input("childrenAssetIncreaseByChild").textContent = "";
+        input("giftScenarioIntro").textContent = "";
         input("yearRows").innerHTML = "";
+        input("assetChart").innerHTML = "";
+        input("chartLegend").innerHTML = "";
         input("yearCount").textContent = "";
         errorMessage.textContent = error.message || "計算に失敗しました。入力内容を確認してください。";
+      }
+    }
+
+    function optimizeGifts() {
+      input("giftOptimizationStatus").textContent = "";
+      try {
+        const settings = readForm();
+        const limit = settings.giftSearchLimit;
+        let bestGift = null;
+        let bestResult = null;
+
+        for (let gift = 0; gift <= limit; gift += 1) {
+          const result = simulate({ ...settings, annualGift: gift });
+          if (result.taxRate < 10) {
+            bestGift = gift;
+            bestResult = result;
+            break;
+          }
+        }
+
+        if (bestGift === null) {
+          input("giftOptimizationStatus").textContent =
+            `年間${formatAmount(limit)}万円/人までの探索では10%未満になりませんでした。上限を上げるか、他の条件も調整してお試しください。`;
+          return;
+        }
+
+        input("annualGift").value = bestGift;
+        recalculate();
+        input("giftOptimizationStatus").textContent = bestGift === 0
+          ? `贈与なしで目標達成済みです（相続税率 ${formatTaxRate(bestResult.taxRate)}%）。`
+          : `年間${formatAmount(bestGift)}万円を子1・子2それぞれに贈与すると、相続税率は${formatTaxRate(bestResult.taxRate)}%です。探索範囲内で目標を満たす最小額です。`;
+      } catch (error) {
+        errorMessage.textContent = error.message || "最適化を実行できませんでした。入力内容を確認してください。";
       }
     }
 
@@ -962,14 +1429,16 @@
         const settings = readForm();
         const data = {
           format: "family-asset-inheritance-simulator",
-          version: 2,
+          version: 3,
           savedAt: new Date().toISOString(),
           assumptions: {
             commonYield: settings.commonYield,
             individualYields: settings.individualYields,
             deathAge: settings.deathAge,
             otherAssets: settings.otherAssets,
-            annualWithdrawal: settings.annualWithdrawal
+            annualWithdrawal: settings.annualWithdrawal,
+            annualGift: settings.annualGift,
+            giftSearchLimit: settings.giftSearchLimit
           },
           people: settings.people.map(({ key, age, balance, monthly, endAge, yield: yieldRate }) => ({
             key, age, balance, monthly, endAge, yield: yieldRate
@@ -994,7 +1463,7 @@
       const headers = [
         "経過年数", "自分年齢", "自分投資信託残高(万円)", "配偶者年齢", "配偶者投資信託残高(万円)",
         "子1年齢", "子1投資信託残高(万円)", "子2年齢", "子2投資信託残高(万円)",
-        "その他資産残高(万円)", "世帯合計資産(万円)"
+        "その他資産残高(万円)", "子1贈与(万円)", "子2贈与(万円)", "贈与税合計(万円)", "世帯合計資産(万円)"
       ];
       const lines = [headers, ...latestResult.result.rows.map((row, index, rows) => [
         index === rows.length - 1 ? `${row.elapsed}年（死亡時）` : `${row.elapsed}年`,
@@ -1003,6 +1472,8 @@
         `${row.ages[2]}歳`, formatAmount(row.balances[2]),
         `${row.ages[3]}歳`, formatAmount(row.balances[3]),
         formatAmount(row.otherAssets),
+        formatAmount(row.gifts[0]), formatAmount(row.gifts[1]),
+        formatAmount(row.giftTaxes[0] + row.giftTaxes[1]),
         formatAmount(row.balances.reduce((sum, balance) => sum + balance, 0) + row.otherAssets)
       ])].map((row) => row.map(csvCell).join(",")).join("\r\n");
       downloadFile("家族資産推移.csv", `\uFEFF${lines}`, "text/csv;charset=utf-8");
@@ -1013,7 +1484,7 @@
       const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
       const inRange = (value, min, max) => isNumber(value) && value >= min && value <= max;
       const isAge = (value) => inRange(value, 0, 120) && Number.isInteger(value);
-      if (!data || data.format !== "family-asset-inheritance-simulator" || ![1, 2].includes(data.version)) {
+      if (!data || data.format !== "family-asset-inheritance-simulator" || ![1, 2, 3].includes(data.version)) {
         throw new Error("このJSONファイルは未対応の形式です。保存したシミュレーションJSONを選択してください。");
       }
       if (!data.assumptions || !Array.isArray(data.people) || data.people.length !== personDefinitions.length) {
@@ -1023,9 +1494,17 @@
       const annualWithdrawal = data.assumptions.annualWithdrawal === undefined && data.version === 1
         ? 400
         : data.assumptions.annualWithdrawal;
+      const annualGift = data.assumptions.annualGift === undefined && data.version < 3
+        ? 0
+        : data.assumptions.annualGift;
+      const giftSearchLimit = data.assumptions.giftSearchLimit === undefined && data.version < 3
+        ? 1000
+        : data.assumptions.giftSearchLimit;
       if (!inRange(commonYield, -100, 1000) || typeof individualYields !== "boolean" ||
           !isAge(deathAge) || !isNumber(otherAssets) || otherAssets < 0 ||
-          !isNumber(annualWithdrawal) || annualWithdrawal < 0) {
+          !isNumber(annualWithdrawal) || annualWithdrawal < 0 ||
+          !isNumber(annualGift) || annualGift < 0 ||
+          !inRange(giftSearchLimit, 0, 10000) || !Number.isInteger(giftSearchLimit)) {
         throw new Error("JSONの共通条件が正しくありません。値の範囲を確認してください。");
       }
       for (const definition of personDefinitions) {
@@ -1042,7 +1521,7 @@
       }
       return {
         ...data,
-        assumptions: { ...data.assumptions, annualWithdrawal }
+        assumptions: { ...data.assumptions, annualWithdrawal, annualGift, giftSearchLimit }
       };
     }
 
@@ -1054,6 +1533,9 @@
         input("deathAge").value = data.assumptions.deathAge;
         input("otherAssets").value = data.assumptions.otherAssets;
         input("annualWithdrawal").value = data.assumptions.annualWithdrawal;
+        input("annualGift").value = data.assumptions.annualGift;
+        input("giftSearchLimit").value = data.assumptions.giftSearchLimit;
+        input("giftOptimizationStatus").textContent = "";
         data.people.forEach((person) => {
           for (const field of ["age", "balance", "monthly", "endAge", "yield"]) {
             const element = document.querySelector(`[data-person="${person.key}"][data-field="${field}"]`);
@@ -1080,6 +1562,7 @@
 
     createPersonInputs();
     input("recalculate").addEventListener("click", recalculate);
+    input("optimizeGifts").addEventListener("click", optimizeGifts);
     input("saveJson").addEventListener("click", saveJson);
     input("saveCsv").addEventListener("click", saveCsv);
     input("loadJson").addEventListener("change", (event) => {
@@ -1090,8 +1573,21 @@
       updateYieldFields();
       recalculate();
     });
+    input("chartHousehold").addEventListener("click", () => {
+      chartMode = "household";
+      input("chartHousehold").setAttribute("aria-pressed", "true");
+      input("chartBreakdown").setAttribute("aria-pressed", "false");
+      if (latestResult) renderChart(latestResult.result);
+    });
+    input("chartBreakdown").addEventListener("click", () => {
+      chartMode = "breakdown";
+      input("chartHousehold").setAttribute("aria-pressed", "false");
+      input("chartBreakdown").setAttribute("aria-pressed", "true");
+      if (latestResult) renderChart(latestResult.result);
+    });
     document.querySelector(".input-panel").addEventListener("input", (event) => {
       if (event.target.matches("input") && event.target.id !== "loadJson" && event.target.id !== "individualYieldToggle") {
+        input("giftOptimizationStatus").textContent = "";
         recalculate();
       }
     });
